@@ -1,4 +1,4 @@
-# txLabs S&P 500 Top-N Rotation
+# Stock Analyser
 
 Open-source local research dashboard for testing a simple question:
 
@@ -10,7 +10,7 @@ Built with Codex.
 
 > Research tool only. Not investment advice. The default dataset is survivorship-bias-prone and the engine intentionally simplifies several real-world effects.
 
-![txLabs Top-N Rotation overview](./docs/overview.png)
+![Stock Analyser overview](./docs/overview.png)
 
 ## GitHub blurb
 

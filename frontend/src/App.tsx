@@ -13,6 +13,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { DisclaimerStrip } from './components/DisclaimerStrip';
 import { cagrOfCurve, runColor } from './format';
 import type { BacktestResult } from './types';
+import codexLogo from './codex-logo.jpeg';
 
 const BENCH_COLOR = '#64748b';
 
@@ -111,11 +112,8 @@ export default function App() {
     <div className="h-screen flex flex-col">
       <header className="flex items-center justify-between px-4 py-2 border-b border-slate-800">
         <div className="flex items-baseline gap-2">
-          <span className="font-semibold text-slate-100">txLabs</span>
-          <span className="text-slate-400 text-sm">Top-N Rotation</span>
-          <span className="rounded border border-slate-700 px-1.5 py-0.5 text-[10px] uppercase tracking-wide text-slate-400">
-            Made with Codex
-          </span>
+          <span className="font-semibold text-slate-100">Stock Analyser</span>
+          <span className="text-slate-400 text-sm">Top-N Rotation Lab</span>
         </div>
         <div className="flex items-center gap-3 text-xs">
           <label className="flex items-center gap-1.5 text-slate-400 cursor-pointer">
@@ -134,6 +132,60 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      <section className="border-b border-slate-800 bg-slate-950">
+        <div className="grid gap-6 px-4 py-5 lg:grid-cols-[auto_minmax(0,1fr)_320px] lg:items-center">
+          <div className="flex justify-center lg:block">
+            <img
+              src={codexLogo}
+              alt="Codex logo"
+              className="h-24 w-24 rounded-[28px] border border-indigo-400/30 object-cover shadow-[0_20px_60px_rgba(99,102,241,0.28)] lg:h-28 lg:w-28"
+            />
+          </div>
+
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <div className="text-[11px] font-medium uppercase tracking-[0.24em] text-indigo-300">
+                Made with Codex
+              </div>
+              <h1 className="text-2xl font-semibold tracking-normal text-white lg:text-4xl">
+                Stock Analyser
+              </h1>
+              <p className="max-w-3xl text-sm leading-6 text-slate-300 lg:text-base">
+                A local research terminal for testing S&amp;P 500 market-cap rotation strategies,
+                comparing runs, and inspecting portfolio behavior with real charts, holdings
+                history, and trade-level output.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 text-xs text-slate-300">
+              <span className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1">
+                React + Vite
+              </span>
+              <span className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1">
+                Fastify + Prisma
+              </span>
+              <span className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1">
+                SQLite research stack
+              </span>
+              <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 text-indigo-200">
+                Codex-built open-source release
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-3">
+              <div className="text-[11px] uppercase tracking-wide text-slate-400">Focus</div>
+              <div className="mt-1 text-sm font-medium text-slate-100">Top-N market-cap rotation</div>
+            </div>
+            <div className="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-3">
+              <div className="text-[11px] uppercase tracking-wide text-slate-400">Workflow</div>
+              <div className="mt-1 text-sm font-medium text-slate-100">Backtest, compare, inspect</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <div className="flex-1 flex min-h-0">
         {/* Left column */}
