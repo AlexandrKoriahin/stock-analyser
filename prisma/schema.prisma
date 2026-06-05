@@ -1,0 +1,80 @@
+// txLabs Top-N Rotation — data model (spec §4)
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Instrument {
+  id        Int            @id @default(autoincrement())
+  ticker    String         @unique // "AAPL", "MSFT"
+  name      String // "Apple Inc."
+  sector    String? // "Technology"
+  isActive  Boolean        @default(true)
+  prices    Price[]
+  mcaps     MarketCap[]
+  snapshots TopNSnapshot[]
+}
+
+model Price {
+  id           Int        @id @default(autoincrement())
+  instrumentId Int
+  date         DateTime // UTC midnight
+  close        Float // split-adjusted close
+  closeUnadj   Float? // optional reference
+  instrument   Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([instrumentId, date])
+  @@index([date])
+}
+
+model MarketCap {
+  id           Int        @id @default(autoincrement())
+  instrumentId Int
+  date         DateTime // month-end snapshot date
+  marketCap    Float // USD
+  instrument   Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([instrumentId, date])
+  @@index([date])
+}
+
+// Denormalized: who was in top-N on each snapshot date. Filled at seed time.
+model TopNSnapshot {
+  id           Int        @id @default(autoincrement())
+  date         DateTime
+  rank         Int // 1, 2, 3, ...
+  instrumentId Int
+  marketCap    Float
+  instrument   Instrument @relation(fields: [instrumentId], references: [id])
+
+  @@unique([date, rank])
+  @@index([date])
+}
+
+model BacktestRun {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  label     String?
+
+  // INPUTS (frozen at run time) — full BacktestParams as JSON
+  paramsJson String
+
+  // OUTPUTS — summary only; full curve/trades are re-derived deterministically
+  finalEquity  Float
+  totalReturn  Float
+  cagr         Float
+  maxDrawdown  Float
+  maxDdDays    Int
+  sharpe       Float
+  volatility   Float
+  turnover     Float
+  liquidated   Boolean   @default(false)
+  liquidatedAt DateTime?
+
+  @@index([createdAt])
+}

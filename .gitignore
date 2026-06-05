@@ -1,0 +1,21 @@
+node_modules/
+dist/
+frontend/dist/
+*.log
+
+# Local database + fetched/generated data
+data/db.sqlite
+data/db.sqlite-journal
+data/seed/*.csv
+
+# Env
+.env
+.claude/
+.codex/
+.agents/
+
+# OS
+.DS_Store
+
+# Prisma
+prisma/migrations/dev.db*
